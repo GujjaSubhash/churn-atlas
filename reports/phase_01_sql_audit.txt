@@ -1,0 +1,16 @@
+customer_rows	unique_customers	null_total_charges	null_total_charges_at_zero_tenure	null_total_charges_at_positive_tenure
+7043	7043	11	11	0
+
+dimension	segment	customers	churned_customers	churn_rate_pct
+Overall	All customers	7043	1869	26.54
+Contract	Month-to-month	3875	1655	42.71
+Contract	One year	1473	166	11.27
+Contract	Two year	1695	48	2.83
+Tenure	00-12 months	2186	1037	47.44
+Tenure	13-24 months	1024	294	28.71
+Tenure	25-48 months	1594	325	20.39
+Tenure	49+ months	2239	213	9.51
+Payment method	Bank transfer (automatic)	1544	258	16.71
+Payment method	Credit card (automatic)	1522	232	15.24
+Payment method	Electronic check	2365	1071	45.29
+Payment method	Mailed check	1612	308	19.11

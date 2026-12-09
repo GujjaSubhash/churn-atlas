@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "train_customers": 5634,
+  "test_customers": 1409,
+  "model": "Calibrated Logistic Regression",
+  "threshold": 0.16,
+  "checks": [
+    "artifact fingerprints",
+    "split isolation",
+    "excluded identifiers and target",
+    "saved metrics",
+    "training-only imputation",
+    "SQL inference parity",
+    "SHAP probability reconstruction",
+    "simulation policy",
+    "executed notebooks"
+  ]
+}

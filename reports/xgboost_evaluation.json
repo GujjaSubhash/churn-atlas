@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "development_customers": 4507,
+  "validation_customers": 1127,
+  "final_training_customers": 5634,
+  "test_customers": 1409,
+  "search_candidates": 24,
+  "cv_folds": 5,
+  "best_cv_roc_auc": 0.8479741684712199,
+  "best_cv_std": 0.008246043255065982,
+  "best_parameters": {
+    "classifier__subsample": 1.0,
+    "classifier__scale_pos_weight": 1,
+    "classifier__reg_lambda": 10,
+    "classifier__n_estimators": 150,
+    "classifier__min_child_weight": 10,
+    "classifier__max_depth": 2,
+    "classifier__learning_rate": 0.05,
+    "classifier__colsample_bytree": 0.75
+  },
+  "false_negative_cost": 5,
+  "false_positive_cost": 1,
+  "thresholds": {
+    "Logistic Regression": 0.33,
+    "XGBoost": 0.2
+  },
+  "selected_model": "Logistic Regression",
+  "selected_model_file": "logistic_regression.joblib",
+  "selected_threshold": 0.33,
+  "selection_rule": "Minimum validation cost. Model ties favor Logistic Regression.",
+  "cost_interpretation": "Assumed relative error costs. Correct predictions have zero cost."
+}

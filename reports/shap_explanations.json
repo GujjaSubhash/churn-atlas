@@ -1,0 +1,69 @@
+{
+  "model": "Calibrated Logistic Regression",
+  "threshold": 0.16,
+  "background_customers": 5634,
+  "explained_customers": 1409,
+  "units": "log-odds",
+  "method": "LinearExplainer with independent training background",
+  "calibration_slope": 0.9817753498430891,
+  "calibration_offset": -1.0070586954630893,
+  "cases": [
+    {
+      "case": "Highest score",
+      "customerID": "5567-WSELE",
+      "score": 0.8570674577194237,
+      "flagged": true,
+      "actual_churn": 1,
+      "base_log_odds": -1.644287675207171,
+      "final_log_odds": 1.7911438426360813,
+      "top_increases": {
+        "tenure": 1.2537822354085124,
+        "InternetService": 0.5131064716707255,
+        "contract_risk": 0.3862169819561487
+      },
+      "top_decreases": {
+        "avg_monthly_spend": -0.2907373896851461,
+        "TotalCharges": -0.27650077884687796,
+        "MonthlyCharges": -0.04867420351179083
+      }
+    },
+    {
+      "case": "Nearest threshold",
+      "customerID": "4895-TMWIR",
+      "score": 0.15975307444090525,
+      "flagged": false,
+      "actual_churn": 1,
+      "base_log_odds": -1.644287675207171,
+      "final_log_odds": -1.6600664692398648,
+      "top_increases": {
+        "tenure": 0.9120318730731122,
+        "avg_monthly_spend": 0.47224922694463806,
+        "contract_risk": 0.3862169819561487
+      },
+      "top_decreases": {
+        "num_subscribed_services": -0.3710236226645144,
+        "TotalCharges": -0.2853955289141452,
+        "InternetService": -0.21871171762618904
+      }
+    },
+    {
+      "case": "Lowest score",
+      "customerID": "0794-YVSGE",
+      "score": 0.002737077058225106,
+      "flagged": false,
+      "actual_churn": 0,
+      "base_log_odds": -1.644287675207171,
+      "final_log_odds": -5.8981238653515415,
+      "top_increases": {
+        "avg_monthly_spend": 0.4728946487113178,
+        "tenure_bucket": 0.19182539691467373,
+        "has_support_services": 0.16125882977258144
+      },
+      "top_decreases": {
+        "tenure": -1.6938146397343166,
+        "Contract": -0.5462281655924757,
+        "contract_risk": -0.4707922643380392
+      }
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+threshold,fp,fn,flagged,cost,model
+0.0,828,0,1127,828,Logistic Regression
+0.01,822,0,1121,822,Logistic Regression
+0.02,783,0,1082,783,Logistic Regression
+0.03,755,0,1054,755,Logistic Regression
+0.04,728,1,1026,733,Logistic Regression
+0.05,700,1,998,705,Logistic Regression
+0.06,674,1,972,679,Logistic Regression
+0.07,646,1,944,651,Logistic Regression
+0.08,628,3,924,643,Logistic Regression
+0.09,615,3,911,630,Logistic Regression
+0.1,599,4,894,619,Logistic Regression
+0.11,582,5,876,607,Logistic Regression
+0.12,570,5,864,595,Logistic Regression
+0.13,557,5,851,582,Logistic Regression
+0.14,543,7,835,578,Logistic Regression
+0.15,529,8,820,569,Logistic Regression
+0.16,521,8,812,561,Logistic Regression
+0.17,507,10,796,557,Logistic Regression
+0.18,495,12,782,555,Logistic Regression
+0.19,478,13,764,543,Logistic Regression
+0.2,471,14,756,541,Logistic Regression
+0.21,454,14,739,524,Logistic Regression
+0.22,446,14,731,516,Logistic Regression
+0.23,436,14,721,506,Logistic Regression
+0.24,428,14,713,498,Logistic Regression
+0.25,422,15,706,497,Logistic Regression
+0.26,416,15,700,491,Logistic Regression
+0.27,408,15,692,483,Logistic Regression
+0.28,401,17,683,486,Logistic Regression
+0.29,392,18,673,482,Logistic Regression
+0.3,382,19,662,477,Logistic Regression
+0.31,371,20,650,471,Logistic Regression
+0.32,364,21,642,469,Logistic Regression
+0.33,359,21,637,464,Logistic Regression
+0.34,352,24,627,472,Logistic Regression
+0.35000000000000003,347,27,619,482,Logistic Regression
+0.36,340,29,610,485,Logistic Regression
+0.37,336,31,604,491,Logistic Regression
+0.38,324,34,589,494,Logistic Regression
+0.39,311,39,571,506,Logistic Regression
+0.4,299,41,557,504,Logistic Regression
+0.41000000000000003,294,43,550,509,Logistic Regression
+0.42,288,43,544,503,Logistic Regression
+0.43,284,44,539,504,Logistic Regression
+0.44,280,44,535,500,Logistic Regression
+0.45,267,45,521,492,Logistic Regression
+0.46,256,49,506,501,Logistic Regression
+0.47000000000000003,248,53,494,513,Logistic Regression
+0.48,243,55,487,518,Logistic Regression
+0.49,238,57,480,523,Logistic Regression
+0.5,231,60,470,531,Logistic Regression
+0.51,219,61,457,524,Logistic Regression
+0.52,216,61,454,521,Logistic Regression
+0.53,211,63,447,526,Logistic Regression
+0.54,202,65,436,527,Logistic Regression
+0.55,190,67,422,525,Logistic Regression
+0.56,183,69,413,528,Logistic Regression
+0.5700000000000001,180,71,408,535,Logistic Regression
+0.58,173,73,399,538,Logistic Regression
+0.59,163,73,389,528,Logistic Regression
+0.6,158,77,380,543,Logistic Regression
+0.61,153,83,369,568,Logistic Regression
+0.62,148,85,362,573,Logistic Regression
+0.63,141,89,351,586,Logistic Regression
+0.64,133,94,338,603,Logistic Regression
+0.65,124,95,328,599,Logistic Regression
+0.66,121,100,320,621,Logistic Regression
+0.67,117,101,315,622,Logistic Regression
+0.68,115,106,308,645,Logistic Regression
+0.6900000000000001,109,110,298,659,Logistic Regression
+0.7000000000000001,102,114,287,672,Logistic Regression
+0.71,94,118,275,684,Logistic Regression
+0.72,88,124,263,708,Logistic Regression
+0.73,82,129,252,727,Logistic Regression
+0.74,74,132,241,734,Logistic Regression
+0.75,69,143,225,784,Logistic Regression
+0.76,66,150,215,816,Logistic Regression
+0.77,66,156,209,846,Logistic Regression
+0.78,65,165,199,890,Logistic Regression
+0.79,59,169,189,904,Logistic Regression
+0.8,53,178,174,943,Logistic Regression
+0.81,51,184,166,971,Logistic Regression
+0.8200000000000001,48,192,155,1008,Logistic Regression
+0.8300000000000001,41,196,144,1021,Logistic Regression
+0.84,34,206,127,1064,Logistic Regression
+0.85,28,215,112,1103,Logistic Regression
+0.86,25,221,103,1130,Logistic Regression
+0.87,19,228,90,1159,Logistic Regression
+0.88,17,238,78,1207,Logistic Regression
+0.89,12,254,57,1282,Logistic Regression
+0.9,10,264,45,1330,Logistic Regression
+0.91,7,271,35,1362,Logistic Regression
+0.92,2,284,17,1422,Logistic Regression
+0.93,1,291,9,1456,Logistic Regression
+0.9400000000000001,1,296,4,1481,Logistic Regression
+0.9500000000000001,0,297,2,1485,Logistic Regression
+0.96,0,299,0,1495,Logistic Regression
+0.97,0,299,0,1495,Logistic Regression
+0.98,0,299,0,1495,Logistic Regression
+0.99,0,299,0,1495,Logistic Regression
+1.0,0,299,0,1495,Logistic Regression
+1.0000000000000002,0,299,0,1495,Logistic Regression
+0.0,828,0,1127,828,XGBoost
+0.01,828,0,1127,828,XGBoost
+0.02,759,0,1058,759,XGBoost
+0.03,675,1,973,680,XGBoost
+0.04,630,1,928,635,XGBoost
+0.05,588,2,885,598,XGBoost
+0.06,556,5,850,581,XGBoost
+0.07,527,8,818,567,XGBoost
+0.08,498,10,787,548,XGBoost
+0.09,471,11,759,526,XGBoost
+0.1,450,15,734,525,XGBoost
+0.11,433,17,715,518,XGBoost
+0.12,414,20,693,514,XGBoost
+0.13,393,21,671,498,XGBoost
+0.14,373,26,646,503,XGBoost
+0.15,360,29,630,505,XGBoost
+0.16,344,31,612,499,XGBoost
+0.17,329,33,595,494,XGBoost
+0.18,314,34,579,484,XGBoost
+0.19,309,35,573,484,XGBoost
+0.2,301,36,564,481,XGBoost
+0.21,296,38,557,486,XGBoost
+0.22,289,41,547,494,XGBoost
+0.23,275,47,527,510,XGBoost
+0.24,268,50,517,518,XGBoost
+0.25,259,50,508,509,XGBoost
+0.26,248,52,495,508,XGBoost
+0.27,240,55,484,515,XGBoost
+0.28,233,58,474,523,XGBoost
+0.29,227,58,468,517,XGBoost
+0.3,205,67,437,540,XGBoost
+0.31,201,67,433,536,XGBoost
+0.32,186,69,416,531,XGBoost
+0.33,179,73,405,544,XGBoost
+0.34,173,73,399,538,XGBoost
+0.35000000000000003,165,78,386,555,XGBoost
+0.36,158,79,378,553,XGBoost
+0.37,142,86,355,572,XGBoost
+0.38,137,87,349,572,XGBoost
+0.39,131,89,341,576,XGBoost
+0.4,123,92,330,583,XGBoost
+0.41000000000000003,118,96,321,598,XGBoost
+0.42,114,102,311,624,XGBoost
+0.43,110,105,304,635,XGBoost
+0.44,107,105,301,632,XGBoost
+0.45,105,110,294,655,XGBoost
+0.46,95,113,281,660,XGBoost
+0.47000000000000003,90,121,268,695,XGBoost
+0.48,81,131,249,736,XGBoost
+0.49,76,138,237,766,XGBoost
+0.5,72,144,227,792,XGBoost
+0.51,71,150,220,821,XGBoost
+0.52,69,156,212,849,XGBoost
+0.53,65,161,203,870,XGBoost
+0.54,64,164,199,884,XGBoost
+0.55,61,171,189,916,XGBoost
+0.56,58,177,180,943,XGBoost
+0.5700000000000001,52,180,171,952,XGBoost
+0.58,48,186,161,978,XGBoost
+0.59,43,191,151,998,XGBoost
+0.6,41,192,148,1001,XGBoost
+0.61,38,194,143,1008,XGBoost
+0.62,37,200,136,1037,XGBoost
+0.63,36,201,134,1041,XGBoost
+0.64,30,205,124,1055,XGBoost
+0.65,28,210,117,1078,XGBoost
+0.66,26,220,105,1126,XGBoost
+0.67,23,222,100,1133,XGBoost
+0.68,21,226,94,1151,XGBoost
+0.6900000000000001,15,230,84,1165,XGBoost
+0.7000000000000001,13,238,74,1203,XGBoost
+0.71,11,243,67,1226,XGBoost
+0.72,11,246,64,1241,XGBoost
+0.73,10,249,60,1255,XGBoost
+0.74,10,253,56,1275,XGBoost
+0.75,10,253,56,1275,XGBoost
+0.76,9,258,50,1299,XGBoost
+0.77,9,260,48,1309,XGBoost
+0.78,9,265,43,1334,XGBoost
+0.79,5,273,31,1370,XGBoost
+0.8,5,275,29,1380,XGBoost
+0.81,5,276,28,1385,XGBoost
+0.8200000000000001,2,288,13,1442,XGBoost
+0.8300000000000001,1,289,11,1446,XGBoost
+0.84,1,292,8,1461,XGBoost
+0.85,1,292,8,1461,XGBoost
+0.86,0,297,2,1485,XGBoost
+0.87,0,297,2,1485,XGBoost
+0.88,0,297,2,1485,XGBoost
+0.89,0,298,1,1490,XGBoost
+0.9,0,299,0,1495,XGBoost
+0.91,0,299,0,1495,XGBoost
+0.92,0,299,0,1495,XGBoost
+0.93,0,299,0,1495,XGBoost
+0.9400000000000001,0,299,0,1495,XGBoost
+0.9500000000000001,0,299,0,1495,XGBoost
+0.96,0,299,0,1495,XGBoost
+0.97,0,299,0,1495,XGBoost
+0.98,0,299,0,1495,XGBoost
+0.99,0,299,0,1495,XGBoost
+1.0,0,299,0,1495,XGBoost
+1.0000000000000002,0,299,0,1495,XGBoost

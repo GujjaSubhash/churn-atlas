@@ -1,0 +1,10 @@
+{
+  "clean_build": "passed",
+  "source": "raw CSV and source only; no pre-existing processed data, models, or reports",
+  "executed_notebooks": 4,
+  "identical_tables": 5,
+  "prediction_max_absolute_difference": 0.0,
+  "verification": "passed",
+  "dashboard_smoke_test": "passed",
+  "environment": "Windows, Python 3.12.10, existing pinned virtual environment; not a fresh dependency installation"
+}

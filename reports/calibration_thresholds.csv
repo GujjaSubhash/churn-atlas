@@ -1,0 +1,205 @@
+threshold,fp,fn,flagged,cost,model
+0.0,828,0,1127,828,Logistic Regression
+0.01,822,0,1121,822,Logistic Regression
+0.02,783,0,1082,783,Logistic Regression
+0.03,755,0,1054,755,Logistic Regression
+0.04,728,1,1026,733,Logistic Regression
+0.05,700,1,998,705,Logistic Regression
+0.06,674,1,972,679,Logistic Regression
+0.07,646,1,944,651,Logistic Regression
+0.08,628,3,924,643,Logistic Regression
+0.09,615,3,911,630,Logistic Regression
+0.1,599,4,894,619,Logistic Regression
+0.11,582,5,876,607,Logistic Regression
+0.12,570,5,864,595,Logistic Regression
+0.13,557,5,851,582,Logistic Regression
+0.14,543,7,835,578,Logistic Regression
+0.15,529,8,820,569,Logistic Regression
+0.16,521,8,812,561,Logistic Regression
+0.17,507,10,796,557,Logistic Regression
+0.18,495,12,782,555,Logistic Regression
+0.19,478,13,764,543,Logistic Regression
+0.2,471,14,756,541,Logistic Regression
+0.21,454,14,739,524,Logistic Regression
+0.22,446,14,731,516,Logistic Regression
+0.23,436,14,721,506,Logistic Regression
+0.24,428,14,713,498,Logistic Regression
+0.25,422,15,706,497,Logistic Regression
+0.26,416,15,700,491,Logistic Regression
+0.27,408,15,692,483,Logistic Regression
+0.28,401,17,683,486,Logistic Regression
+0.29,392,18,673,482,Logistic Regression
+0.3,382,19,662,477,Logistic Regression
+0.31,371,20,650,471,Logistic Regression
+0.32,364,21,642,469,Logistic Regression
+0.33,359,21,637,464,Logistic Regression
+0.34,352,24,627,472,Logistic Regression
+0.35000000000000003,347,27,619,482,Logistic Regression
+0.36,340,29,610,485,Logistic Regression
+0.37,336,31,604,491,Logistic Regression
+0.38,324,34,589,494,Logistic Regression
+0.39,311,39,571,506,Logistic Regression
+0.4,299,41,557,504,Logistic Regression
+0.41000000000000003,294,43,550,509,Logistic Regression
+0.42,288,43,544,503,Logistic Regression
+0.43,284,44,539,504,Logistic Regression
+0.44,280,44,535,500,Logistic Regression
+0.45,267,45,521,492,Logistic Regression
+0.46,256,49,506,501,Logistic Regression
+0.47000000000000003,248,53,494,513,Logistic Regression
+0.48,243,55,487,518,Logistic Regression
+0.49,238,57,480,523,Logistic Regression
+0.5,231,60,470,531,Logistic Regression
+0.51,219,61,457,524,Logistic Regression
+0.52,216,61,454,521,Logistic Regression
+0.53,211,63,447,526,Logistic Regression
+0.54,202,65,436,527,Logistic Regression
+0.55,190,67,422,525,Logistic Regression
+0.56,183,69,413,528,Logistic Regression
+0.5700000000000001,180,71,408,535,Logistic Regression
+0.58,173,73,399,538,Logistic Regression
+0.59,163,73,389,528,Logistic Regression
+0.6,158,77,380,543,Logistic Regression
+0.61,153,83,369,568,Logistic Regression
+0.62,148,85,362,573,Logistic Regression
+0.63,141,89,351,586,Logistic Regression
+0.64,133,94,338,603,Logistic Regression
+0.65,124,95,328,599,Logistic Regression
+0.66,121,100,320,621,Logistic Regression
+0.67,117,101,315,622,Logistic Regression
+0.68,115,106,308,645,Logistic Regression
+0.6900000000000001,109,110,298,659,Logistic Regression
+0.7000000000000001,102,114,287,672,Logistic Regression
+0.71,94,118,275,684,Logistic Regression
+0.72,88,124,263,708,Logistic Regression
+0.73,82,129,252,727,Logistic Regression
+0.74,74,132,241,734,Logistic Regression
+0.75,69,143,225,784,Logistic Regression
+0.76,66,150,215,816,Logistic Regression
+0.77,66,156,209,846,Logistic Regression
+0.78,65,165,199,890,Logistic Regression
+0.79,59,169,189,904,Logistic Regression
+0.8,53,178,174,943,Logistic Regression
+0.81,51,184,166,971,Logistic Regression
+0.8200000000000001,48,192,155,1008,Logistic Regression
+0.8300000000000001,41,196,144,1021,Logistic Regression
+0.84,34,206,127,1064,Logistic Regression
+0.85,28,215,112,1103,Logistic Regression
+0.86,25,221,103,1130,Logistic Regression
+0.87,19,228,90,1159,Logistic Regression
+0.88,17,238,78,1207,Logistic Regression
+0.89,12,254,57,1282,Logistic Regression
+0.9,10,264,45,1330,Logistic Regression
+0.91,7,271,35,1362,Logistic Regression
+0.92,2,284,17,1422,Logistic Regression
+0.93,1,291,9,1456,Logistic Regression
+0.9400000000000001,1,296,4,1481,Logistic Regression
+0.9500000000000001,0,297,2,1485,Logistic Regression
+0.96,0,299,0,1495,Logistic Regression
+0.97,0,299,0,1495,Logistic Regression
+0.98,0,299,0,1495,Logistic Regression
+0.99,0,299,0,1495,Logistic Regression
+1.0,0,299,0,1495,Logistic Regression
+1.0000000000000002,0,299,0,1495,Logistic Regression
+0.0,828,0,1127,828,Calibrated Logistic Regression
+0.01,772,0,1071,772,Calibrated Logistic Regression
+0.02,703,1,1001,708,Calibrated Logistic Regression
+0.03,639,1,937,644,Calibrated Logistic Regression
+0.04,606,3,902,621,Calibrated Logistic Regression
+0.05,574,5,868,599,Calibrated Logistic Regression
+0.06,541,7,833,576,Calibrated Logistic Regression
+0.07,520,8,811,560,Calibrated Logistic Regression
+0.08,487,12,774,547,Calibrated Logistic Regression
+0.09,463,14,748,533,Calibrated Logistic Regression
+0.1,440,14,725,510,Calibrated Logistic Regression
+0.11,428,14,713,498,Calibrated Logistic Regression
+0.12,413,15,697,488,Calibrated Logistic Regression
+0.13,397,17,679,482,Calibrated Logistic Regression
+0.14,381,19,661,476,Calibrated Logistic Regression
+0.15,364,21,642,469,Calibrated Logistic Regression
+0.16,353,22,630,463,Calibrated Logistic Regression
+0.17,344,27,616,479,Calibrated Logistic Regression
+0.18,336,30,605,486,Calibrated Logistic Regression
+0.19,316,38,577,506,Calibrated Logistic Regression
+0.2,298,41,556,503,Calibrated Logistic Regression
+0.21,290,43,546,505,Calibrated Logistic Regression
+0.22,283,44,538,503,Calibrated Logistic Regression
+0.23,270,44,525,490,Calibrated Logistic Regression
+0.24,255,49,505,500,Calibrated Logistic Regression
+0.25,245,54,490,515,Calibrated Logistic Regression
+0.26,240,57,482,525,Calibrated Logistic Regression
+0.27,231,60,470,531,Calibrated Logistic Regression
+0.28,218,61,456,523,Calibrated Logistic Regression
+0.29,212,61,450,517,Calibrated Logistic Regression
+0.3,203,65,437,528,Calibrated Logistic Regression
+0.31,189,67,421,524,Calibrated Logistic Regression
+0.32,181,71,409,536,Calibrated Logistic Regression
+0.33,178,72,405,538,Calibrated Logistic Regression
+0.34,166,73,392,531,Calibrated Logistic Regression
+0.35000000000000003,159,76,382,539,Calibrated Logistic Regression
+0.36,154,82,371,564,Calibrated Logistic Regression
+0.37,150,85,364,575,Calibrated Logistic Regression
+0.38,143,89,353,588,Calibrated Logistic Regression
+0.39,135,94,340,605,Calibrated Logistic Regression
+0.4,125,95,329,600,Calibrated Logistic Regression
+0.41000000000000003,122,100,321,622,Calibrated Logistic Regression
+0.42,117,101,315,622,Calibrated Logistic Regression
+0.43,116,106,309,646,Calibrated Logistic Regression
+0.44,112,107,304,647,Calibrated Logistic Regression
+0.45,105,113,291,670,Calibrated Logistic Regression
+0.46,100,117,282,685,Calibrated Logistic Regression
+0.47000000000000003,93,120,272,693,Calibrated Logistic Regression
+0.48,88,124,263,708,Calibrated Logistic Regression
+0.49,82,129,252,727,Calibrated Logistic Regression
+0.5,75,131,243,730,Calibrated Logistic Regression
+0.51,71,135,235,746,Calibrated Logistic Regression
+0.52,68,145,222,793,Calibrated Logistic Regression
+0.53,66,150,215,816,Calibrated Logistic Regression
+0.54,66,156,209,846,Calibrated Logistic Regression
+0.55,65,159,205,860,Calibrated Logistic Regression
+0.56,63,166,196,893,Calibrated Logistic Regression
+0.5700000000000001,59,169,189,904,Calibrated Logistic Regression
+0.58,56,175,180,931,Calibrated Logistic Regression
+0.59,52,180,171,952,Calibrated Logistic Regression
+0.6,51,184,166,971,Calibrated Logistic Regression
+0.61,49,188,160,989,Calibrated Logistic Regression
+0.62,44,193,150,1009,Calibrated Logistic Regression
+0.63,41,196,144,1021,Calibrated Logistic Regression
+0.64,36,199,136,1031,Calibrated Logistic Regression
+0.65,32,208,123,1072,Calibrated Logistic Regression
+0.66,29,211,117,1084,Calibrated Logistic Regression
+0.67,28,217,110,1113,Calibrated Logistic Regression
+0.68,25,221,103,1130,Calibrated Logistic Regression
+0.6900000000000001,22,224,97,1142,Calibrated Logistic Regression
+0.7000000000000001,19,228,90,1159,Calibrated Logistic Regression
+0.71,19,234,84,1189,Calibrated Logistic Regression
+0.72,16,238,77,1206,Calibrated Logistic Regression
+0.73,14,249,64,1259,Calibrated Logistic Regression
+0.74,12,256,55,1292,Calibrated Logistic Regression
+0.75,12,262,49,1322,Calibrated Logistic Regression
+0.76,8,266,41,1338,Calibrated Logistic Regression
+0.77,7,269,37,1352,Calibrated Logistic Regression
+0.78,5,272,32,1365,Calibrated Logistic Regression
+0.79,2,277,24,1387,Calibrated Logistic Regression
+0.8,1,285,15,1426,Calibrated Logistic Regression
+0.81,1,290,10,1451,Calibrated Logistic Regression
+0.8200000000000001,1,292,8,1461,Calibrated Logistic Regression
+0.8300000000000001,1,295,5,1476,Calibrated Logistic Regression
+0.84,1,296,4,1481,Calibrated Logistic Regression
+0.85,0,296,3,1480,Calibrated Logistic Regression
+0.86,0,297,2,1485,Calibrated Logistic Regression
+0.87,0,299,0,1495,Calibrated Logistic Regression
+0.88,0,299,0,1495,Calibrated Logistic Regression
+0.89,0,299,0,1495,Calibrated Logistic Regression
+0.9,0,299,0,1495,Calibrated Logistic Regression
+0.91,0,299,0,1495,Calibrated Logistic Regression
+0.92,0,299,0,1495,Calibrated Logistic Regression
+0.93,0,299,0,1495,Calibrated Logistic Regression
+0.9400000000000001,0,299,0,1495,Calibrated Logistic Regression
+0.9500000000000001,0,299,0,1495,Calibrated Logistic Regression
+0.96,0,299,0,1495,Calibrated Logistic Regression
+0.97,0,299,0,1495,Calibrated Logistic Regression
+0.98,0,299,0,1495,Calibrated Logistic Regression
+0.99,0,299,0,1495,Calibrated Logistic Regression
+1.0,0,299,0,1495,Calibrated Logistic Regression
+1.0000000000000002,0,299,0,1495,Calibrated Logistic Regression

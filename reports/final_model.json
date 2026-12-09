@@ -1,0 +1,29 @@
+{
+  "selected_model": "Calibrated Logistic Regression",
+  "selected_model_file": "final_model.joblib",
+  "selected_threshold": 0.16,
+  "seed": 42,
+  "calibration": "sigmoid",
+  "family_selection": "Logistic Regression retained from Phase 6 validation cost selection.",
+  "calibration_selection": "Minimum validation Brier score among raw and sigmoid representations.",
+  "threshold_selection": "Minimum validation cost at FN=5 and FP=1. Ties favor fewer contacts.",
+  "development_customers": 4507,
+  "validation_customers": 1127,
+  "final_training_customers": 5634,
+  "test_customers": 1409,
+  "false_negative_cost": 5,
+  "false_positive_cost": 1,
+  "test_usage": "Previously inspected test cohort. Retrospective evaluation, with fresh-data confirmation pending.",
+  "cost_difference_vs_xgboost": 3,
+  "cost_difference_bootstrap_95": [
+    -40.0,
+    43.0
+  ],
+  "bootstrap_scope": "2000 paired test-row resamples with fixed fitted models and thresholds.",
+  "sklearn_version": "1.9.1",
+  "artifact_sha256": {
+    "models/final_model.joblib": "c406e3c8105604e4ba49fe947e7ce51b9f4dac29bd476577489f37291f1b8bfd",
+    "data/processed/customer_features.csv": "1f1662a8ffbf2c21647bbf0a51e4ff9415e523ce20983fccd1aac270e8f1c91b",
+    "data/processed/customer_split.csv": "d6f2cd90a742574415cdb6ab427c433ad14712f7e4cc4cf1cecf9b6ebcc256b5"
+  }
+}

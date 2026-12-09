@@ -1,0 +1,76 @@
+case,customerID,feature,observed_value,shap_log_odds
+Highest score,5567-WSELE,SeniorCitizen,1,0.18548010908349577
+Highest score,5567-WSELE,tenure,3,1.2537822354085124
+Highest score,5567-WSELE,MonthlyCharges,94.6,-0.04867420351179083
+Highest score,5567-WSELE,TotalCharges,279.55,-0.27650077884687796
+Highest score,5567-WSELE,num_subscribed_services,5,0.09853263950022399
+Highest score,5567-WSELE,avg_monthly_spend,93.18333333333334,-0.2907373896851461
+Highest score,5567-WSELE,has_support_services,0,0.16125882977258144
+Highest score,5567-WSELE,contract_risk,1,0.3862169819561487
+Highest score,5567-WSELE,monthly_to_average_ratio,1.0152030048291896,-0.00493458880336492
+Highest score,5567-WSELE,gender,Male,-0.031214396836732976
+Highest score,5567-WSELE,Partner,Yes,-0.02744842371949926
+Highest score,5567-WSELE,Dependents,No,0.04102818869005714
+Highest score,5567-WSELE,PhoneService,Yes,-0.014465817111801796
+Highest score,5567-WSELE,MultipleLines,Yes,0.12250194878610476
+Highest score,5567-WSELE,InternetService,Fiber optic,0.5131064716707255
+Highest score,5567-WSELE,OnlineSecurity,No,0.07993524702297303
+Highest score,5567-WSELE,OnlineBackup,No,0.1423549858278798
+Highest score,5567-WSELE,DeviceProtection,No,0.08255911692531374
+Highest score,5567-WSELE,TechSupport,No,0.11153103749415318
+Highest score,5567-WSELE,StreamingTV,Yes,0.18255450847226995
+Highest score,5567-WSELE,StreamingMovies,Yes,0.1347152124926781
+Highest score,5567-WSELE,Contract,Month-to-month,0.1370306346294498
+Highest score,5567-WSELE,PaperlessBilling,Yes,0.13862931875193957
+Highest score,5567-WSELE,PaymentMethod,Electronic check,0.2652822065659475
+Highest score,5567-WSELE,tenure_bucket,00-12 months,0.09290744330801093
+Nearest threshold,4895-TMWIR,SeniorCitizen,1,0.18548010908349577
+Nearest threshold,4895-TMWIR,tenure,11,0.9120318730731122
+Nearest threshold,4895-TMWIR,MonthlyCharges,19.95,0.07421582761397895
+Nearest threshold,4895-TMWIR,TotalCharges,214.75,-0.2853955289141452
+Nearest threshold,4895-TMWIR,num_subscribed_services,1,-0.3710236226645144
+Nearest threshold,4895-TMWIR,avg_monthly_spend,19.522727272727273,0.47224922694463806
+Nearest threshold,4895-TMWIR,has_support_services,0,0.16125882977258144
+Nearest threshold,4895-TMWIR,contract_risk,1,0.3862169819561487
+Nearest threshold,4895-TMWIR,monthly_to_average_ratio,1.0218859138533178,-0.007381126721085652
+Nearest threshold,4895-TMWIR,gender,Male,-0.031214396836732976
+Nearest threshold,4895-TMWIR,Partner,Yes,-0.02744842371949926
+Nearest threshold,4895-TMWIR,Dependents,No,0.04102818869005714
+Nearest threshold,4895-TMWIR,PhoneService,Yes,-0.014465817111801796
+Nearest threshold,4895-TMWIR,MultipleLines,No,-0.12244446418376279
+Nearest threshold,4895-TMWIR,InternetService,No,-0.21871171762618904
+Nearest threshold,4895-TMWIR,OnlineSecurity,No internet service,-0.1765600448036712
+Nearest threshold,4895-TMWIR,OnlineBackup,No internet service,-0.17707589340787888
+Nearest threshold,4895-TMWIR,DeviceProtection,No internet service,-0.17136890860003418
+Nearest threshold,4895-TMWIR,TechSupport,No internet service,-0.18403517314890994
+Nearest threshold,4895-TMWIR,StreamingTV,No internet service,-0.1664183138027021
+Nearest threshold,4895-TMWIR,StreamingMovies,No internet service,-0.16688491351454923
+Nearest threshold,4895-TMWIR,Contract,Month-to-month,0.1370306346294498
+Nearest threshold,4895-TMWIR,PaperlessBilling,No,-0.20559173979738948
+Nearest threshold,4895-TMWIR,PaymentMethod,Mailed check,-0.1521778242513008
+Nearest threshold,4895-TMWIR,tenure_bucket,00-12 months,0.09290744330801093
+Lowest score,0794-YVSGE,SeniorCitizen,0,-0.03563604296398942
+Lowest score,0794-YVSGE,tenure,72,-1.6938146397343166
+Lowest score,0794-YVSGE,MonthlyCharges,20.3,0.07363965198244488
+Lowest score,0794-YVSGE,TotalCharges,1401.15,-0.12254473447269663
+Lowest score,0794-YVSGE,num_subscribed_services,1,-0.3710236226645144
+Lowest score,0794-YVSGE,avg_monthly_spend,19.460416666666667,0.4728946487113178
+Lowest score,0794-YVSGE,has_support_services,0,0.16125882977258144
+Lowest score,0794-YVSGE,contract_risk,0,-0.4707922643380392
+Lowest score,0794-YVSGE,monthly_to_average_ratio,1.0431431324269351,-0.015163155636617081
+Lowest score,0794-YVSGE,gender,Male,-0.031214396836732976
+Lowest score,0794-YVSGE,Partner,Yes,-0.02744842371949926
+Lowest score,0794-YVSGE,Dependents,Yes,-0.09414889615192057
+Lowest score,0794-YVSGE,PhoneService,Yes,-0.014465817111801796
+Lowest score,0794-YVSGE,MultipleLines,No,-0.12244446418376279
+Lowest score,0794-YVSGE,InternetService,No,-0.21871171762618904
+Lowest score,0794-YVSGE,OnlineSecurity,No internet service,-0.1765600448036712
+Lowest score,0794-YVSGE,OnlineBackup,No internet service,-0.17707589340787888
+Lowest score,0794-YVSGE,DeviceProtection,No internet service,-0.17136890860003418
+Lowest score,0794-YVSGE,TechSupport,No internet service,-0.18403517314890994
+Lowest score,0794-YVSGE,StreamingTV,No internet service,-0.1664183138027021
+Lowest score,0794-YVSGE,StreamingMovies,No internet service,-0.16688491351454923
+Lowest score,0794-YVSGE,Contract,Two year,-0.5462281655924757
+Lowest score,0794-YVSGE,PaperlessBilling,No,-0.20559173979738948
+Lowest score,0794-YVSGE,PaymentMethod,Bank transfer (automatic),-0.14188338941769854
+Lowest score,0794-YVSGE,tenure_bucket,49+ months,0.19182539691467373
