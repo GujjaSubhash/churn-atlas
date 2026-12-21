@@ -45,7 +45,7 @@ def main():
     for name in ["02_modeling.ipynb", "03_explainability.ipynb", "04_ab_test.ipynb"]:
         execute_notebook(name, "churn-project")
     subprocess.run([sys.executable, "-m", "src.verify"], cwd=ROOT, check=True)
-    print("Build complete. Start the dashboard with python -m streamlit run app/streamlit_app.py", flush=True)
+    print("Analysis complete. Build the frontend with npm ci and npm run build in frontend/, then run python -m uvicorn src.api:app from the project root.", flush=True)
 
 
 if __name__ == "__main__":

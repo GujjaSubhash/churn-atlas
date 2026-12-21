@@ -48,8 +48,21 @@ An independent Goldfish review found four issues. The test server now resolves
 the application from the repository root. Startup rejects missing or inconsistent
 policy rows. Billing fields reject booleans. Near-threshold scores show extra
 precision so that 15.9753% stays visibly below 16%. This upgrade does not change the trained model or its reported metrics.
-The earlier clean rebuild remains evidence for the unchanged ML pipeline; a
-second full hyperparameter search was not necessary for a presentation/API change.
+
+## Release verification · 21 December 2026
+
+An isolated copy of the tracked source and the raw IBM CSV rebuilt SQLite,
+features, all four notebooks, models and analysis reports using the existing
+Python 3.12 environment. All nine pipeline checks passed. Every one of the
+1,409 test scores matched the original exactly. The feature, split, model
+comparison and calibration tables matched. The SHAP importance, customer
+explanations, simulated arm counts and simulation summary were byte-identical.
+
+A separate fresh environment installed all 132 pinned Python packages.
+It passed the 15 regression tests and Streamlit smoke checks on the original
+outputs. The isolated frontend installed with `npm ci` and built successfully.
+All seven Edge tests passed against a separate FastAPI process on port 8126
+using the fresh environment and rebuilt outputs.
 
 This is a local portfolio application, without authentication or public hosting.
 The API defaults to loopback in all documented commands. Do not interpret local

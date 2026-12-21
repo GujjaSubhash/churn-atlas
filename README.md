@@ -27,6 +27,12 @@ Original baseline five-fold training ROC-AUC: **0.8460 ± 0.0128** (mean ± samp
 
 See the [full comparison](reports/final_model_comparison.csv), [model card](reports/model_card.md), and [business recommendation](reports/business_recommendation.md).
 
+## Dataset scope
+
+The dashboard uses IBM Telco data and supports scoring one account at a time.
+It does not accept other companies’ uploads. A new company would need a defined
+churn outcome, compatible features and a model validated on its own history.
+
 ## Run locally
 
 The tested environment is **Windows with Python 3.12 and Node.js 24**. Dependencies are pinned in `requirements.txt` and `frontend/package-lock.json`; other operating systems have not been certified. Allow several minutes for 120 XGBoost search fits and notebook figures. Chrome, Chromium, or Edge is needed for Plotly PNG export. Browser tests use installed Microsoft Edge.
