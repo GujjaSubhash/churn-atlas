@@ -4,7 +4,7 @@ Churn Atlas ranks telecom accounts for retention review and shows how the choice
 
 At a **16% review threshold**, the model flagged **768 of 1,409** test accounts. It identified **339 of the 374 customers who left**. The other **429 flagged customers stayed**. A team using this policy would review just over half its accounts to find 90.6% of departures.
 
-[Business recommendation](reports/business_recommendation.md) · [Model card](reports/model_card.md) · [Run locally](#run-locally) · [Mobile preview](reports/figures/dashboard_mobile.png)
+[Open live dashboard](https://churn-atlas.opentoad4096.chatgpt.site) · [Business recommendation](reports/business_recommendation.md) · [Model card](reports/model_card.md) · [Run locally](#run-locally) · [Mobile preview](reports/figures/dashboard_mobile.png)
 
 ![Churn Atlas dashboard showing churn rates by contract type and each segment's share of departures](reports/figures/dashboard_overview.png)
 
@@ -48,6 +48,12 @@ XGBoost cost three units less on the test set. The paired bootstrap 95% interval
 | [Simulated experiment](notebooks/04_ab_test.ipynb) | A two-proportion test, confidence interval and power calculation illustrate how to evaluate an offer. |
 
 The dataset contains no real treatment outcomes. The simulation assumes 90-day churn of 40% in control and 32% with an offer. With 384 accounts per group, the simulated reduction was 13.02 percentage points (95% CI 6.15–19.72, p = 0.000206). Planning for the assumed eight-point effect requires about **564 accounts per group** for 80% power at a two-sided 5% significance level. The simulation cannot establish the impact of a real offer.
+
+## Hosted demo
+
+The [public dashboard](https://churn-atlas.opentoad4096.chatgpt.site) runs in the browser. Start with the prefilled account under **Score a customer**, then change the contract and compare the scores. The difference describes model behavior. It cannot establish the effect of an offer.
+
+The demo uses grouped historical data and replaces review queue IDs with demo identifiers. Account details entered in the form stay in the browser. The [exporter](src/export_demo.py) checks every browser score against the fitted Python pipeline before packaging the site. The local version below uses FastAPI and SQLite.
 
 ## Run locally
 

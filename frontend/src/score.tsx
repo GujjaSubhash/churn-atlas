@@ -38,15 +38,15 @@ export function ScoreForm({ threshold }: { threshold: number }) {
     const values = new FormData(event.currentTarget);
     const yesNo = (name: string) => (values.has(name) ? "Yes" : "No");
     const payload = {
-      gender: values.get("gender"),
+      gender: String(values.get("gender")),
       SeniorCitizen: values.has("SeniorCitizen") ? 1 : 0,
       Partner: yesNo("Partner"),
       Dependents: yesNo("Dependents"),
       tenure: Number(values.get("tenure")),
-      Contract: values.get("Contract"),
+      Contract: String(values.get("Contract")),
       MonthlyCharges: Number(values.get("MonthlyCharges")),
       TotalCharges: unknown ? null : Number(values.get("TotalCharges")),
-      PaymentMethod: values.get("PaymentMethod"),
+      PaymentMethod: String(values.get("PaymentMethod")),
       PaperlessBilling: yesNo("PaperlessBilling"),
       PhoneService: phone ? "Yes" : "No",
       MultipleLines: phone ? yesNo("MultipleLines") : "No phone service",
@@ -62,6 +62,21 @@ export function ScoreForm({ threshold }: { threshold: number }) {
     setError("");
     setResult(null);
     try {
+      if (import.meta.env.MODE === "pages") {
+        const [{ predict }, response] = await Promise.all([
+          import("./browserModel"),
+          fetch(import.meta.env.BASE_URL + "model.json", {
+            signal: AbortSignal.timeout(30000),
+          }),
+        ]);
+        if (!response.ok)
+          throw new Error("Could not load the model. Please retry.");
+        const prediction = predict(payload, await response.json());
+        if (prediction.threshold !== threshold)
+          throw new Error("The model changed. Refresh the dashboard.");
+        setResult(prediction);
+        return;
+      }
       const response = await fetch("/api/predict", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -93,7 +108,9 @@ export function ScoreForm({ threshold }: { threshold: number }) {
     <>
       <Note>
         The model uses historical accounts. It cannot predict when a customer
-        will leave.
+        will leave.{" "}
+        {import.meta.env.MODE === "pages" &&
+          "Scoring runs in your browser. Account details stay on this device."}
       </Note>
       <form
         onSubmit={submit}
