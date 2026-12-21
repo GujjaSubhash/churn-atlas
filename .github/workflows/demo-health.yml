@@ -1,0 +1,67 @@
+name: Daily dashboard check
+on:
+  schedule:
+    - cron: '47 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo-health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && github.repository == 'GujjaSubhash/churn-atlas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      result: ${{ steps.probe.outcome }}
+      elapsed: ${{ steps.probe.outputs.elapsed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: frontend
+      - name: Verify live charts, predictions and export
+        id: probe
+        env:
+          BROWSER_CHANNEL: chrome
+        run: |
+          start=$(date +%s)
+          status=0
+          node frontend/check-demo.mjs https://churn-atlas.opentoad4096.chatgpt.site || status=$?
+          echo "elapsed=$(($(date +%s) - start))" >> "$GITHUB_OUTPUT"
+          exit "$status"
+
+  record:
+    needs: check
+    if: always() && (needs.check.outputs.result == 'success' || needs.check.outputs.result == 'failure')
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Record one verified observation per UTC day
+        env:
+          RESULT: ${{ needs.check.outputs.result }}
+          ELAPSED: ${{ needs.check.outputs.elapsed }}
+        run: |
+          day=$(date -u +%F)
+          file=reports/demo-health.csv
+          if grep -q "^$day," "$file"; then exit 0; fi
+          [[ "$ELAPSED" =~ ^[0-9]+$ ]]
+          echo "$day,$RESULT,$ELAPSED,$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> "$file"
+          git config user.name "GujjaSubhash"
+          git config user.email "197782156+GujjaSubhash@users.noreply.github.com"
+          git add -- "$file"
+          GIT_COMMITTER_NAME='github-actions[bot]' GIT_COMMITTER_EMAIL='41898282+github-actions[bot]@users.noreply.github.com' git commit -m "Automated dashboard check for $day ($RESULT)"
+          git push origin HEAD:main

@@ -79,6 +79,10 @@ Open the [dashboard](http://127.0.0.1:8000) or [API documentation](http://127.0.
 
 The [React interface](frontend/) supports segment filters, individual scoring and CSV export of the displayed review queue. [FastAPI](src/api.py) validates account details and loads the fitted pipeline. The scoring form expects the IBM schema. Other companies would need their own churn definition, historical data and validation before using the model.
 
+## Live monitoring
+
+[GitHub Actions](https://github.com/GujjaSubhash/churn-atlas/actions/workflows/demo-health.yml) checks the public dashboard daily in a signed-out browser. The [automated log](reports/demo-health.csv) records the first completed probe each UTC day, including its duration and run link. A successful check covers the example score, charts, filters, mobile layout and CSV export. It does not measure continuous uptime.
+
 ## Verification
 
 Run these commands from the repository root after the build.
