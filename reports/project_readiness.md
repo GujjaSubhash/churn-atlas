@@ -1,5 +1,9 @@
 # Portfolio readiness
 
+This report records the original ML and Streamlit clean build. The primary
+interface is now React with FastAPI; see [framework upgrade verification](framework_upgrade.md)
+for the newer dependency counts, API checks, browser tests, and screenshots.
+
 The local project builds from the raw Kaggle CSV through SQLite, saved splits,
 SQL features, model comparison, calibration, SHAP, simulated A/B analysis,
 and the dashboard. Run instructions are in the root README.

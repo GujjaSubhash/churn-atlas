@@ -7,6 +7,10 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .env
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+.npm-cache/
 data/raw/*
 !data/raw/.gitkeep
 data/processed/*

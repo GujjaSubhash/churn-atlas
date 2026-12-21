@@ -2,7 +2,9 @@
 
 A reproducible data-science portfolio project by **GujjaSubhash** using IBM Telco Customer Churn. The workflow turns raw customer records into SQL features, validated churn scores, model explanations, and an interactive dashboard. An explicitly simulated retention experiment demonstrates statistical testing and power planning.
 
-**Python · SQLite · scikit-learn · XGBoost · SHAP · statsmodels · Plotly · Streamlit**
+**Python · SQLite · scikit-learn · XGBoost · SHAP · statsmodels · React · TypeScript · Vite · FastAPI**
+
+![React dashboard: historical customer overview](reports/figures/dashboard_overview.png)
 
 ## Business problem
 
@@ -27,7 +29,7 @@ See the [full comparison](reports/final_model_comparison.csv), [model card](repo
 
 ## Run locally
 
-The tested environment is **Windows with Python 3.12**. Dependencies were pinned for that platform; other Python versions and operating systems have not been certified. Allow several minutes for 120 XGBoost search fits and notebook figures. Chrome, Chromium, or Edge is needed for Plotly PNG export.
+The tested environment is **Windows with Python 3.12 and Node.js 24**. Dependencies are pinned in `requirements.txt` and `frontend/package-lock.json`; other operating systems have not been certified. Allow several minutes for 120 XGBoost search fits and notebook figures. Chrome, Chromium, or Edge is needed for Plotly PNG export. Browser tests use installed Microsoft Edge.
 
 1. Obtain the CSV from [Kaggle: blastchar/telco-customer-churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn).
 2. Save it as `data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv`.
@@ -37,10 +39,18 @@ The tested environment is **Windows with Python 3.12**. Dependencies were pinned
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m src.pipeline
-.\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py --server.address 127.0.0.1 --server.port 8501
+Set-Location frontend
+npm.cmd ci
+npm.cmd run build
+Set-Location ..
+.\.venv\Scripts\python.exe -m uvicorn src.api:app --host 127.0.0.1 --port 8000
 ```
 
-Open [the dashboard](http://127.0.0.1:8501). If the environment and generated outputs already exist, only the last command is needed. Alternative setup: `uv venv --python 3.12`, then `uv pip sync requirements.txt`.
+Open [the dashboard](http://127.0.0.1:8000). If the environment, built frontend, and analysis outputs already exist, only the last command is needed. API documentation is at [localhost:8000/docs](http://127.0.0.1:8000/docs). Alternative Python setup: `uv venv --python 3.12`, then `uv pip sync requirements.txt`.
+
+For frontend development, leave the API running and use `npm.cmd run dev` inside `frontend/` in another terminal. Vite proxies `/api` to port 8000. After editing the frontend, rebuild it for the single-server launch. Restart the API after rebuilding analysis artifacts; startup verifies fingerprints and caches the loaded model and dashboard data.
+
+The original Streamlit dashboard remains available: `.\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py --server.address 127.0.0.1 --server.port 8501`.
 
 The build command loads SQLite, records the SQL audit, executes EDA and the saved split, exports SQL features, executes modeling/calibration, generates SHAP figures, executes the simulated experiment, and verifies the artifacts. Notebook kernels use the same interpreter as the build command. Existing split IDs must match the deterministic split; mismatches fail instead of silently changing the experiment.
 
@@ -52,9 +62,26 @@ Raw data, models, local runtimes, and processed customer files are ignored by Gi
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -m src.verify
 .\.venv\Scripts\python.exe -m app.smoke_test
+Set-Location frontend
+npm.cmd run build
+npm.cmd test
+Set-Location ..
 ```
 
-Regression tests cover transactional import, invalid scores, threshold equality, the contact-nobody policy, zero-tenure SQL features, and split mismatch rejection. Artifact verification checks fingerprints, split separation, training-only medians, reproduced metrics, SQL inference parity, SHAP reconstruction, simulation policy, and notebook execution. Dashboard tests cover all five views, missing charges, empty filters, and CSV payload equality. See [readiness evidence](reports/project_readiness.md) and [browser review](reports/dashboard_review.md).
+Regression tests cover transactional import, invalid scores, threshold equality, the contact-nobody policy, zero-tenure SQL features, split mismatch rejection, API validation, artifact mismatch, unavailable outputs, and online/offline prediction parity. Artifact verification checks fingerprints, split separation, training-only medians, reproduced metrics, SQL inference parity, SHAP reconstruction, simulation policy, and notebook execution. Browser tests cover six React views, scoring, filters, downloads, recovery, keyboard entry, and mobile layout. The test runner starts the local API if it is not already running; build the frontend first. See [framework verification](reports/framework_upgrade.md), [original clean-build evidence](reports/project_readiness.md), and [original Streamlit review](reports/dashboard_review.md).
+
+## Application architecture
+
+The React interface handles navigation, filtering, presentation, and CSV export. FastAPI validates account inputs and calls the same SQL feature query used for training. The saved scikit-learn pipeline performs preprocessing and inference; the API never fits a model. Static frontend assets and API routes share one local origin, so the normal launch needs one server.
+
+```text
+CSV → SQLite → shared SQL features → sklearn pipeline → saved model + analysis reports
+                                   ↑                         ↓
+React scoring form → FastAPI validation → SQL features → prediction
+React evidence views ← FastAPI ← saved evaluation / SHAP / simulation reports
+```
+
+[React](https://react.dev/) provides reusable UI components and explicit state. [Vite](https://vite.dev/guide/) builds the TypeScript frontend, while [FastAPI](https://fastapi.tiangolo.com/tutorial/static-files/) serves its assets alongside validated inference endpoints. These tools improve interface control and API testability; they do not improve model accuracy. Semantic HTML and CSS render the simple charts without an additional chart framework.
 
 ## Approach and interview rationale
 
@@ -74,7 +101,7 @@ Read [implementation details](docs/methodology.md) and [eight interview question
 
 ![Leading churn-score drivers](reports/figures/07_shap_feature_importance.png)
 
-These are generated analysis figures. The live dashboard contains segment charts, model evidence, SHAP cases, a scoring form, and an exportable customer queue. Its [design system](DESIGN.md) uses locally bundled Manrope typography under the included SIL Open Font License.
+The overview screenshot comes from the built React application. The calibration and SHAP images are generated analysis figures. The dashboard contains segment charts, model evidence, SHAP cases, a scoring form, an exportable customer queue, and a clearly labeled simulated experiment. Its [design system](DESIGN.md) uses locally bundled Manrope typography under the included SIL Open Font License. [Mobile scoring screenshot](reports/figures/dashboard_mobile.png).
 
 ## Simulated A/B result
 
@@ -87,9 +114,10 @@ data/raw/               Source CSV (download separately)
 data/processed/         SQLite, split IDs, features, simulated records
 sql/                    Data audit and reusable feature query
 notebooks/              Executed EDA, modeling, SHAP, and A/B analysis
-src/                    Data, features, training, evaluation, build, verification
+src/                    Data, features, training, evaluation, build, verification, FastAPI
 models/                 Generated fitted pipelines (not committed)
-app/                    Dashboard, shared styles, smoke tests, font license
+frontend/               React/TypeScript UI, Vite build, Playwright browser tests
+app/                    Optional Streamlit dashboard, styles, smoke tests, font license
 tests/                  Focused regression tests
 reports/                Results, figures, model card, recommendations, interview guide
 docs/methodology.md     Detailed implementation walkthrough
