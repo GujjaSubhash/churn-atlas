@@ -17,3 +17,4 @@ data/processed/*
 !data/processed/.gitkeep
 models/*
 !models/.gitkeep
+egm_lite_checklist.md
