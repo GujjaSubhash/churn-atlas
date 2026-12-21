@@ -1,7 +1,7 @@
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Activity,
+  LoaderCircle,
   ArrowUpRight,
   BarChart3,
   ChartNoAxesCombined,
@@ -89,7 +89,7 @@ function App() {
     return () => controller.abort();
   }, [attempt]);
   useEffect(() => {
-    document.title = `${pages[page].name} · Telco retention`;
+    document.title = `${pages[page].name} · Churn Atlas`;
   }, [page]);
   return (
     <>
@@ -99,12 +99,10 @@ function App() {
       <div className="workspace">
         <aside className="sidebar">
           <a className="brand" href="#" onClick={() => setPage(0)}>
-            <Activity size={27} />
-            <span>
-              telco<span className="brand-dot">.</span>
-            </span>
+            <img src="/churn-atlas.svg" alt="" width="42" height="42" />
+            <span>Churn Atlas</span>
           </a>
-          <p className="brand-sub">Customer retention</p>
+          <p className="brand-sub">Telecom retention analysis</p>
           <nav aria-label="Workspace">
             {pages.map((item, index) => (
               <button
@@ -153,7 +151,7 @@ function App() {
               </section>
             ) : !data ? (
               <div className="loading" role="status">
-                <Activity size={24} /> Loading customer data…
+                <LoaderCircle size={24} /> Loading customer data…
               </div>
             ) : (
               <div className="page-content" key={page}>

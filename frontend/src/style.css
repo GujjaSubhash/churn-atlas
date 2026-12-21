@@ -133,23 +133,30 @@ small {
   color: var(--paper);
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding-left: 14px;
+  gap: 9px;
+  padding-left: 6px;
   text-decoration: none;
-  font-weight: 800;
-  font-size: 33px;
-  letter-spacing: -0.04em;
+  font-weight: 760;
+  font-size: 24px;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
 }
-.brand svg {
-  color: var(--teal);
-}
-.brand-dot {
-  color: var(--orange);
+.brand img {
+  flex-shrink: 0;
 }
 .brand-sub {
-  font-size: 14px;
-  margin: 6px 0 40px 14px;
+  font-size: 13px;
+  margin: 7px 0 32px 12px;
   color: #cedede;
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  .brand {
+    font-size: 21px;
+    gap: 6px;
+  }
+  .brand-sub {
+    font-size: 12px;
+  }
 }
 .sidebar nav {
   display: flex;

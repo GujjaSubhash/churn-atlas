@@ -1,4 +1,4 @@
-# Telco retention frontend
+# Churn Atlas frontend
 
 React + TypeScript + Vite. Run commands here after installing Node.js 24:
 

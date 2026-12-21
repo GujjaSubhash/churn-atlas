@@ -1,4 +1,4 @@
-# Customer churn: from SQL to retention decisions
+# Churn Atlas · Telecom customer churn prediction and retention analysis
 
 A reproducible data-science portfolio project by **GujjaSubhash** using IBM Telco Customer Churn. The workflow turns raw customer records into SQL features, validated churn scores, model explanations, and an interactive dashboard. An explicitly simulated retention experiment demonstrates statistical testing and power planning.
 

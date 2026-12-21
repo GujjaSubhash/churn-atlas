@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <title>Churn Atlas</title>
+  <g stroke-linecap="round" stroke-width="5">
+    <path stroke="#76ABAE" d="M34 11a17 17 0 1 0 0 26"/>
+    <path stroke="#76ABAE" d="M26 15a9 9 0 1 0 0 18"/>
+    <path stroke="#FF5722" d="M24 24h6c5 0 6-4 10-8"/>
+  </g>
+  <circle cx="41" cy="15" r="4" fill="#FF5722"/>
+</svg>

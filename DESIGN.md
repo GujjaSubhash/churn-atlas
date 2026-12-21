@@ -1,6 +1,10 @@
-# Retention dashboard design
+# Churn Atlas design
 
 An analyst workspace for reviewing historical churn, comparing model evidence, and scoring an account. The user works at a laptop in ordinary daylight; the light content canvas supports extended reading while the dark sidebar separates navigation.
+
+## Name and mark
+
+Churn Atlas maps customer departures across contract types, service plans and tenure groups. The teal routes form a C and follow the same curve. An orange route branches away to represent a departing customer. These colors match the outcomes chart. The sidebar and browser tab share `frontend/public/churn-atlas.svg`.
 
 ## Typography and color
 
