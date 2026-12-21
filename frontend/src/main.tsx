@@ -65,15 +65,23 @@ function App() {
     const controller = new AbortController();
     setError("");
     setData(null);
-    fetch("/api/dashboard", {
-      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30000)]),
-    })
+    fetch(
+      import.meta.env.MODE === "pages"
+        ? import.meta.env.BASE_URL + "dashboard.json"
+        : "/api/dashboard",
+      {
+        signal: AbortSignal.any([
+          controller.signal,
+          AbortSignal.timeout(30000),
+        ]),
+      },
+    )
       .then(async (response) => {
         if (!response.ok)
           throw new Error(
             response.status === 503
               ? "Analysis outputs are unavailable. Run python -m src.pipeline and restart the server."
-              : "The dashboard could not be loaded. Check the API server and retry.",
+              : "The dashboard could not be loaded. Check your connection and retry.",
           );
         return response.json();
       })
@@ -99,7 +107,12 @@ function App() {
       <div className="workspace">
         <aside className="sidebar">
           <a className="brand" href="#" onClick={() => setPage(0)}>
-            <img src="/churn-atlas.svg" alt="" width="42" height="42" />
+            <img
+              src={import.meta.env.BASE_URL + "churn-atlas.svg"}
+              alt=""
+              width="42"
+              height="42"
+            />
             <span>Churn Atlas</span>
           </a>
           <p className="brand-sub">Telecom retention analysis</p>

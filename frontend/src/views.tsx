@@ -58,21 +58,32 @@ function Panel({
 export function Overview({ data }: { data: Dashboard }) {
   const [contract, setContract] = useState("All contracts"),
     [internet, setInternet] = useState("All services"),
-    [group, setGroup] = useState<keyof Population>("Contract"),
+    [group, setGroup] =
+      useState<keyof Omit<Population, "Churn" | "MonthlyCharges">>("Contract"),
     [minTenure, setMinTenure] = useState(0);
-  const selected = data.population.filter(
+  const population =
+    data.groups ??
+    data.population!.map((row) => ({
+      ...row,
+      count: 1,
+      departed: Number(row.Churn === "Yes"),
+      charges: row.MonthlyCharges,
+    }));
+  const total = population.reduce((s, r) => s + r.count, 0);
+  const selected = population.filter(
     (row) =>
       (contract === "All contracts" || row.Contract === contract) &&
       (internet === "All services" || row.InternetService === internet) &&
       row.tenure >= minTenure,
   );
-  const churn = selected.filter((row) => row.Churn === "Yes").length;
+  const count = selected.reduce((s, r) => s + r.count, 0);
+  const churn = selected.reduce((s, r) => s + r.departed, 0);
   const groups = new Map<string, { customers: number; churned: number }>();
   for (const row of selected) {
     const key = String(row[group]),
       entry = groups.get(key) ?? { customers: 0, churned: 0 };
-    entry.customers++;
-    entry.churned += Number(row.Churn === "Yes");
+    entry.customers += row.count;
+    entry.churned += row.departed;
     groups.set(key, entry);
   }
   const segments = [...groups]
@@ -130,7 +141,7 @@ export function Overview({ data }: { data: Dashboard }) {
           Reset filters
         </button>
       </div>
-      {!selected.length ? (
+      {!count ? (
         <div className="empty" role="status">
           <h2>No customers match</h2>
           <p>Reset the filters or lower the minimum tenure.</p>
@@ -141,26 +152,28 @@ export function Overview({ data }: { data: Dashboard }) {
             items={[
               {
                 label: "Customers",
-                value: number(selected.length),
-                detail:
-                  percent(selected.length / data.population.length) +
-                  " of all customers",
+                value: number(count),
+                detail: percent(count / total) + " of all customers",
               },
               {
                 label: "Historical churn",
-                value: percent(churn / selected.length),
+                value: percent(churn / count),
                 detail: `${number(churn)} customers left`,
               },
               {
                 label: "Average tenure",
-                value: `${(selected.reduce((s, r) => s + r.tenure, 0) / selected.length).toFixed(1)} mo`,
+                value: `${(selected.reduce((s, r) => s + r.tenure * r.count, 0) / count).toFixed(1)} mo`,
                 detail:
-                  number(selected.filter((r) => r.tenure <= 12).length) +
-                  " at 12 months or less",
+                  number(
+                    selected.reduce(
+                      (s, r) => s + (r.tenure <= 12 ? r.count : 0),
+                      0,
+                    ),
+                  ) + " at 12 months or less",
               },
               {
                 label: "Monthly charges",
-                value: `$${(selected.reduce((s, r) => s + r.MonthlyCharges, 0) / selected.length).toFixed(2)}`,
+                value: `$${(selected.reduce((s, r) => s + r.charges, 0) / count).toFixed(2)}`,
                 detail: "Average per customer",
               },
             ]}
@@ -174,7 +187,14 @@ export function Overview({ data }: { data: Dashboard }) {
                 Group by
                 <select
                   value={group}
-                  onChange={(e) => setGroup(e.target.value as keyof Population)}
+                  onChange={(e) =>
+                    setGroup(
+                      e.target.value as keyof Omit<
+                        Population,
+                        "Churn" | "MonthlyCharges"
+                      >,
+                    )
+                  }
                 >
                   {[
                     "Contract",
@@ -213,13 +233,13 @@ export function Overview({ data }: { data: Dashboard }) {
               <div
                 className="donut"
                 role="img"
-                aria-label={`${percent(churn / selected.length)} churned, ${percent(1 - churn / selected.length)} stayed`}
+                aria-label={`${percent(churn / count)} churned, ${percent(1 - churn / count)} stayed`}
                 style={{
-                  background: `conic-gradient(var(--orange) ${(churn / selected.length) * 360}deg,var(--teal) 0deg)`,
+                  background: `conic-gradient(var(--orange) ${(churn / count) * 360}deg,var(--teal) 0deg)`,
                 }}
               >
                 <div>
-                  <strong>{percent(churn / selected.length)}</strong>
+                  <strong>{percent(churn / count)}</strong>
                   <span>churned</span>
                 </div>
               </div>
@@ -228,7 +248,7 @@ export function Overview({ data }: { data: Dashboard }) {
                   <i /> Churned <b>{number(churn)}</b>
                 </span>
                 <span>
-                  <i /> Stayed <b>{number(selected.length - churn)}</b>
+                  <i /> Stayed <b>{number(count - churn)}</b>
                 </span>
               </div>
             </Panel>
@@ -484,7 +504,7 @@ export function Drivers({ data }: { data: Dashboard }) {
         </div>
         <img
           className="explanation-image"
-          src={`/api/figures/07_customer_${customer.customerID}.png`}
+          src={`${import.meta.env.MODE === "pages" ? import.meta.env.BASE_URL : "/api/"}figures/07_customer_${customer.customerID}.png`}
           alt={`SHAP contributions for ${customer.customerID}`}
         />
         <div className="two-column contributions">
@@ -510,7 +530,11 @@ export function Drivers({ data }: { data: Dashboard }) {
           <summary>View the SHAP summary across customers</summary>
           <img
             className="explanation-image"
-            src="/api/figures/07_shap_summary.png"
+            src={
+              (import.meta.env.MODE === "pages"
+                ? import.meta.env.BASE_URL
+                : "/api/") + "figures/07_shap_summary.png"
+            }
             alt="SHAP summary showing contribution distributions for test customers"
           />
         </details>
@@ -596,7 +620,11 @@ export function Queue({ data }: { data: Dashboard }) {
             Search customer
             <input
               type="search"
-              placeholder="e.g. 5567"
+              placeholder={
+                import.meta.env.MODE === "pages"
+                  ? "e.g. DEMO-0001"
+                  : "e.g. 5567"
+              }
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />

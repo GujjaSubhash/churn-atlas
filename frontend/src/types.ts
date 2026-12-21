@@ -45,7 +45,12 @@ export type Dashboard = {
     test_customers: number;
     test_usage: string;
   };
-  population: Population[];
+  population?: Population[];
+  groups?: (Omit<Population, "Churn" | "MonthlyCharges"> & {
+    count: number;
+    departed: number;
+    charges: number;
+  })[];
   queue: Candidate[];
   comparison: Comparison[];
   importance: { feature: string; mean_absolute_shap: number }[];

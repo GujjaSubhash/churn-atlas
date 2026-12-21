@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
+    "build:pages": "tsc --noEmit && vite build --mode pages --base ./ --outDir dist-pages",
     "build": "tsc --noEmit && vite build",
     "test": "playwright test",
     "format": "prettier --write src tests *.ts *.json index.html"
