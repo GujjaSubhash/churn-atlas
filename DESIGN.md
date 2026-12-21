@@ -5,16 +5,16 @@ An analyst workspace for reviewing historical churn, comparing model evidence, a
 ## Typography and color
 
 - Manrope variable font, bundled in `frontend/public/Manrope.ttf` under the included SIL Open Font License. No external font requests are required. Segoe UI is the fallback.
-- Canvas `#F5F7F6`; content surface `#FFFFFF`; navigation `#123B38`.
-- Primary text `#203431`; secondary text `#5A6E67`; action and chart color `#146B5C`.
-- Complementary historical outcome `#DCECE6`. Text labels accompany color. Lucide icons share one outline style.
+- Cream canvas `#EFE8DD`, warm paper surfaces `#FFFCF7`, charcoal navigation and text `#303841`.
+- Teal `#76ABAE` represents segment rates and retained customers. Orange `#FF5722` marks departures in the outcome chart and accents the brand and action icons.
+- Darker teal and burnt orange preserve legibility for small labels and keyboard focus on light surfaces. Charts include text values and use the same colors as their legends.
 - Titles use a fixed scale, weight 750 and modest negative tracking. Measurements use tabular numerals; prose uses normal spacing.
 
 ## Layout and behavior
 
 Six persistent navigation choices cover overview, model evidence, drivers, scoring, review queue, and simulated experiment. Each page provides a descriptive title, useful measurements, then the relevant chart, table, or form. Filters precede the overview they affect. Summary measures share one bordered strip rather than separate floating cards.
 
-Below 900px, navigation becomes a three-column grid. Below 650px, navigation uses two columns, form columns stack and the metric strip becomes two columns. Wide tables retain horizontal scrolling inside focusable regions. Inputs keep visible labels, keyboard behavior and amber focus rings. A skip link moves past navigation. A small content entrance and hover transitions respect reduced-motion preferences.
+Below 900px, navigation becomes a three-column grid. Below 650px, navigation uses two columns, form columns stack and the metric strip becomes two columns. Wide tables retain horizontal scrolling inside focusable regions. Inputs keep visible labels, keyboard behavior and contrasting focus rings. A skip link moves past navigation. A small content entrance and hover transitions respect reduced-motion preferences.
 
 ## Data integrity
 

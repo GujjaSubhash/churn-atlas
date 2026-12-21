@@ -215,7 +215,7 @@ export function Overview({ data }: { data: Dashboard }) {
                 role="img"
                 aria-label={`${percent(churn / selected.length)} churned, ${percent(1 - churn / selected.length)} stayed`}
                 style={{
-                  background: `conic-gradient(var(--teal) ${(churn / selected.length) * 360}deg,var(--mint) 0deg)`,
+                  background: `conic-gradient(var(--orange) ${(churn / selected.length) * 360}deg,var(--teal) 0deg)`,
                 }}
               >
                 <div>
