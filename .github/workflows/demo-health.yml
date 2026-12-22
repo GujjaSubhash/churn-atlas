@@ -1,7 +1,8 @@
 name: Daily dashboard check
 on:
   schedule:
-    - cron: '47 4 * * *'
+    # 10:17, 15:17 and 20:17 IST. Recover if a scheduled run is missed.
+    - cron: '47 4,9,14 * * *'
   workflow_dispatch:
 
 permissions:
@@ -22,13 +23,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: false
+      - name: Check whether today's observation is missing
+        id: pending
+        run: |
+          if ! grep -q "^$(date -u +%F)," reports/demo-health.csv; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v4
+        if: steps.pending.outputs.needed == 'true' || github.event_name == 'workflow_dispatch'
         with:
           node-version: 24
       - run: npm ci --ignore-scripts --no-audit --no-fund
+        if: steps.pending.outputs.needed == 'true' || github.event_name == 'workflow_dispatch'
         working-directory: frontend
       - name: Verify live charts, predictions and export
+        if: steps.pending.outputs.needed == 'true' || github.event_name == 'workflow_dispatch'
         id: probe
         env:
           BROWSER_CHANNEL: chrome
